@@ -1,0 +1,18 @@
+{
+  "name": "Attendance Percentage Calculator",
+  "short_name": "AttendanceCalc",
+  "description": "Free online Attendance Percentage Calculator and academic attendance planning tools for students and educators.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/assets/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

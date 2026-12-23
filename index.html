@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Percentage Calculator — Free Student &amp; Academic Tool</title>
+  <meta name="description" content="Calculate your attendance percentage instantly. Find out how many classes you can miss or need to attend to meet your school or university attendance requirement.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://attendancepercentagecalculator.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://attendancepercentagecalculator.com/">
+  <meta property="og:title" content="Attendance Percentage Calculator — Free Student &amp; Academic Tool">
+  <meta property="og:description" content="Instantly calculate your class attendance percentage, check how many classes you can miss, and plan your semester attendance.">
+  <meta property="og:site_name" content="Attendance Percentage Calculator">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Attendance Percentage Calculator — Free Student &amp; Academic Tool">
+  <meta name="twitter:description" content="Instantly calculate your class attendance percentage, check how many classes you can miss, and plan your semester attendance.">
+
+  <!-- Favicon & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://attendancepercentagecalculator.com/#website",
+        "url": "https://attendancepercentagecalculator.com/",
+        "name": "Attendance Percentage Calculator",
+        "description": "Free educational utility for calculating attendance percentages, required classes, and attendance shortages."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://attendancepercentagecalculator.com/#organization",
+        "name": "Attendance Percentage Calculator",
+        "url": "https://attendancepercentagecalculator.com/",
+        "logo": "https://attendancepercentagecalculator.com/assets/images/favicon.svg"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://attendancepercentagecalculator.com/#webpage",
+        "url": "https://attendancepercentagecalculator.com/",
+        "name": "Attendance Percentage Calculator — Free Student & Academic Tool",
+        "isPartOf": { "@id": "https://attendancepercentagecalculator.com/#website" },
+        "about": { "@id": "https://attendancepercentagecalculator.com/#organization" },
+        "description": "Calculate your attendance percentage instantly and see how many classes you can miss or must attend."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate attendance percentage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the number of classes you attended by the total number of classes conducted, then multiply by 100. For example, 36 attended out of 45 conducted equals (36 / 45) × 100 = 80%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is 75% attendance mandatory at all universities?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Attendance requirements vary widely across schools, colleges, and universities worldwide. While many institutions in India and Pakistan use 75% as a common benchmark, others set thresholds at 70%, 80%, 85%, or leave attendance rules to individual course syllabi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many classes can I miss without dropping below my target?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When your attendance is above your target percentage P, you can miss floor((100 × Attended − P × Total) / P) upcoming classes without falling below P%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I recover my attendance percentage if it is low?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Attend consecutive classes without missing any. Each attended class increases both your numerator and denominator, gradually raising your percentage toward your target."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Attendance Percentage Calculator Home">
+        <span class="brand-icon" aria-hidden="true">%</span>
+        <span>AttendanceCalc</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="/" class="nav-link active">Home</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+            Calculators
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="/attendance-percentage-calculator/" class="nav-dropdown-item" role="menuitem">Attendance Percentage Calculator</a>
+            <a href="/required-attendance-calculator/" class="nav-dropdown-item" role="menuitem">Required Attendance Calculator</a>
+            <a href="/attendance-shortage-calculator/" class="nav-dropdown-item" role="menuitem">Attendance Shortage Calculator</a>
+            <a href="/maximum-bunk-calculator/" class="nav-dropdown-item" role="menuitem">Maximum Bunk Calculator</a>
+            <a href="/attendance-needed-calculator/" class="nav-dropdown-item" role="menuitem">Attendance Needed Calculator</a>
+            <a href="/class-attendance-calculator/" class="nav-dropdown-item" role="menuitem">Class Attendance Calculator</a>
+            <a href="/semester-attendance-calculator/" class="nav-dropdown-item" role="menuitem">Semester Attendance Calculator</a>
+          </div>
+        </div>
+        <a href="/blog/" class="nav-link">Blog &amp; Guides</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark mode" aria-pressed="false"></button>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav-group">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog &amp; Guides</a>
+      </div>
+      <div class="mobile-nav-group">
+        <div class="mobile-nav-title">Calculators</div>
+        <a href="/attendance-percentage-calculator/">Attendance Percentage Calculator</a>
+        <a href="/required-attendance-calculator/">Required Attendance Calculator</a>
+        <a href="/attendance-shortage-calculator/">Attendance Shortage Calculator</a>
+        <a href="/maximum-bunk-calculator/">Maximum Bunk Calculator</a>
+        <a href="/attendance-needed-calculator/">Attendance Needed Calculator</a>
+        <a href="/class-attendance-calculator/">Class Attendance Calculator</a>
+        <a href="/semester-attendance-calculator/">Semester Attendance Calculator</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero Section + Primary Calculator -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">Fast, Accurate &amp; Free Academic Utility</span>
+        <h1>Attendance Percentage Calculator</h1>
+        <p class="hero-subtitle">Calculate your exact class attendance percentage in seconds. See whether you meet your school or university requirement, how many consecutive classes you need to attend, or how many classes you can safely miss.</p>
+
+        <div class="calc-card" id="calculator">
+          <div class="calc-grid">
+            <form id="attendance-calc-form" class="calc-form-section" data-calc-mode="standard" novalidate>
+              <div class="input-row-2">
+                <div class="form-group">
+                  <label for="total-classes" class="form-label">Total Classes Conducted</label>
+                  <input type="number" id="total-classes" class="form-input" min="0" step="1" inputmode="numeric" placeholder="e.g. 40" value="40" required>
+                </div>
+                <div class="form-group">
+                  <label for="attended-classes" class="form-label">Classes Attended</label>
+                  <input type="number" id="attended-classes" class="form-input" min="0" step="1" inputmode="numeric" placeholder="e.g. 32" value="32" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="target-percentage" class="form-label">Minimum Target Percentage (%)</label>
+                  <span class="form-hint">Supports decimals (e.g. 75.5)</span>
+                </div>
+                <input type="number" id="target-percentage" class="form-input" min="1" max="100" step="0.1" inputmode="decimal" value="75">
+                <div class="preset-group" role="group" aria-label="Quick target percentage presets">
+                  <button type="button" class="preset-btn" data-target="70">70%</button>
+                  <button type="button" class="preset-btn active" data-target="75">75%</button>
+                  <button type="button" class="preset-btn" data-target="80">80%</button>
+                  <button type="button" class="preset-btn" data-target="85">85%</button>
+                  <button type="button" class="preset-btn" data-target="90">90%</button>
+                </div>
+              </div>
+
+              <div id="calc-error" class="error-banner" role="alert" aria-live="polite"></div>
+
+              <div class="calc-actions">
+                <button type="submit" class="btn btn-primary">Calculate Attendance</button>
+                <button type="button" id="calc-reset" class="btn btn-secondary">Reset</button>
+                <a href="/attendance-percentage-calculator/" class="btn btn-secondary">Open Full Tool</a>
+              </div>
+            </form>
+
+            <div class="calc-result-panel" aria-live="polite">
+              <div class="result-top">
+                <div>
+                  <div class="result-label">Current Attendance</div>
+                  <div id="result-percentage" class="result-value">80.00%</div>
+                </div>
+                <span id="result-status" class="status-pill above">Above Requirement</span>
+              </div>
+
+              <div class="progress-track" aria-hidden="true">
+                <div id="result-progress" class="progress-fill above" style="width: 80%;"></div>
+              </div>
+
+              <div class="result-stats-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Attended</div>
+                  <div id="stat-attended" class="stat-box-value">32</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Missed</div>
+                  <div id="stat-missed" class="stat-box-value">8</div>
+                </div>
+                <div class="stat-box">
+                  <div id="stat-secondary-label" class="stat-box-label">Can Miss</div>
+                  <div id="stat-secondary-value" class="stat-box-value">2</div>
+                </div>
+              </div>
+
+              <div id="result-insight" class="result-insight above">
+                You are <strong>above</strong> your <strong>75%</strong> target. You can safely miss up to <strong>2</strong> upcoming classes and still stay at or above 75%.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. How to Calculate Attendance Percentage -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>How to Calculate Attendance Percentage</h2>
+          <p>Attendance percentage measures the share of scheduled classes you actually attended out of all classes held so far.</p>
+        </div>
+
+        <div class="formula-box">
+          Attendance Percentage = (Classes Attended &divide; Total Classes Conducted) &times; 100
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Example 1: Above Target</h3>
+            <p>Suppose <strong>40</strong> classes were conducted and you attended <strong>34</strong>.</p>
+            <p><code>(34 &divide; 40) &times; 100 = 85.00%</code>. You have missed 6 classes and are comfortably above an 80% or 75% benchmark.</p>
+          </article>
+          <article class="card">
+            <h3>Example 2: Exactly at 75%</h3>
+            <p>Suppose <strong>60</strong> classes were conducted and you attended <strong>45</strong>.</p>
+            <p><code>(45 &divide; 60) &times; 100 = 75.00%</code>. Attending your next class raises your percentage; missing one drops it to 73.77%.</p>
+          </article>
+          <article class="card">
+            <h3>Example 3: Below Target</h3>
+            <p>Suppose <strong>20</strong> classes were conducted and you attended <strong>13</strong>.</p>
+            <p><code>(13 &divide; 20) &times; 100 = 65.00%</code>. To reach 75%, you need <strong>8</strong> consecutive classes: <code>(13 + 8) / (20 + 8) = 21 / 28 = 75%</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Attendance Percentage Chart -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Attendance Percentage Reference Chart</h2>
+          <p>Quickly see how many classes attended out of 100 (or 40) correspond to standard attendance percentages from 50% to 100%.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Attendance %</th>
+                <th>Out of 20 Classes</th>
+                <th>Out of 40 Classes</th>
+                <th>Out of 100 Classes</th>
+                <th>Typical Academic Standing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>50%</strong></td><td>10 attended</td><td>20 attended</td><td>50 attended</td><td>Critical shortage in most institutions</td></tr>
+              <tr><td><strong>60%</strong></td><td>12 attended</td><td>24 attended</td><td>60 attended</td><td>Below standard exam eligibility thresholds</td></tr>
+              <tr><td><strong>65%</strong></td><td>13 attended</td><td>26 attended</td><td>65 attended</td><td>May require medical/dean condonation</td></tr>
+              <tr><td><strong>70%</strong></td><td>14 attended</td><td>28 attended</td><td>70 attended</td><td>Meets 70% policies; short of 75%</td></tr>
+              <tr><td><strong>75%</strong></td><td>15 attended</td><td>30 attended</td><td>75 attended</td><td>Common university minimum benchmark</td></tr>
+              <tr><td><strong>80%</strong></td><td>16 attended</td><td>32 attended</td><td>80 attended</td><td>Safe buffer for 75% rules; meets 80% rules</td></tr>
+              <tr><td><strong>85%</strong></td><td>17 attended</td><td>34 attended</td><td>85 attended</td><td>Meets strict 85% program policies</td></tr>
+              <tr><td><strong>90%</strong></td><td>18 attended</td><td>36 attended</td><td>90 attended</td><td>Strong attendance record</td></tr>
+              <tr><td><strong>95%</strong></td><td>19 attended</td><td>38 attended</td><td>95 attended</td><td>Excellent consistency</td></tr>
+              <tr><td><strong>100%</strong></td><td>20 attended</td><td>40 attended</td><td>100 attended</td><td>Perfect attendance (zero absences)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How Many Classes Can I Miss? & 5. How to Improve -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card">
+            <h2>How Many Classes Can I Miss?</h2>
+            <p>If your current attendance is above your institution's minimum threshold <strong>P%</strong>, you have a buffer of permissible absences. To find out how many upcoming classes you can miss without dropping below <strong>P%</strong>, use:</p>
+            <div class="formula-box">
+              Can Miss = &lfloor;(100 &times; Attended &minus; P &times; Total) &divide; P&rfloor;
+            </div>
+            <p>For instance, if you attended <strong>36 out of 40</strong> classes (90%) and need <strong>75%</strong>, you can miss <code>(3600 &minus; 3000) &divide; 75 = 8</code> classes. Try our <a href="/maximum-bunk-calculator/">Maximum Bunk Calculator</a> for instant answers.</p>
+          </article>
+
+          <article class="card">
+            <h2>How to Improve Attendance Percentage</h2>
+            <p>When your attendance falls below your target, every single class counts. Practical ways to recover include:</p>
+            <ul>
+              <li><strong>Track each subject separately:</strong> A high overall average may hide a shortage in one lab or lecture course.</li>
+              <li><strong>Prioritize high-frequency classes:</strong> Courses that meet 4–5 times a week move your percentage faster.</li>
+              <li><strong>Attend consecutive sessions:</strong> Use our <a href="/required-attendance-calculator/">Required Attendance Calculator</a> to set a clear streak goal.</li>
+              <li><strong>Document valid absences early:</strong> Submit medical certificates or approved academic leave promptly according to your school's policy.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Common Attendance Requirements -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Common Attendance Requirements Around the World</h2>
+          <p>Attendance policies are not universal—they differ across countries, universities, degree programs, and even individual professors.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>75%–80% Benchmark</h3>
+            <p>Common across many universities and engineering/medical colleges in India, Pakistan, and the UAE as a prerequisite for final examinations.</p>
+          </div>
+          <div class="card">
+            <h3>Course-Specific Policies</h3>
+            <p>In the USA, Canada, and the UK, university attendance rules are often set per syllabus—some seminars require 80%–90% while large lectures may not grade attendance.</p>
+          </div>
+          <div class="card">
+            <h3>Lab &amp; Practical Rules</h3>
+            <p>Laboratory courses, clinical rotations, and workshops frequently enforce stricter attendance (often 85%–100%) regardless of general lecture policies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Related Attendance Calculators -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Specialized Attendance Calculators</h2>
+          <p>Choose a dedicated tool for your exact academic planning scenario.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-hover">
+            <div class="card-icon" aria-hidden="true">%</div>
+            <h3>Attendance Percentage Calculator</h3>
+            <p>Full-featured calculator with conducted, attended, missed classes, target presets, and live status.</p>
+            <a href="/attendance-percentage-calculator/" class="card-link">Open Calculator &rarr;</a>
+          </article>
+          <article class="card card-hover">
+            <div class="card-icon" aria-hidden="true">+</div>
+            <h3>Required Attendance Calculator</h3>
+            <p>Find the exact number of consecutive classes you must attend to reach your target percentage.</p>
+            <a href="/required-attendance-calculator/" class="card-link">Open Calculator &rarr;</a>
+          </article>
+          <article class="card card-hover">
+            <div class="card-icon" aria-hidden="true">!</div>
+            <h3>Attendance Shortage Calculator</h3>
+            <p>Measure your current class and percentage shortage against your required attendance policy.</p>
+            <a href="/attendance-shortage-calculator/" class="card-link">Open Calculator &rarr;</a>
+          </article>
+          <article class="card card-hover">
+            <div class="card-icon" aria-hidden="true">&minus;</div>
+            <h3>Maximum Bunk Calculator</h3>
+            <p>Calculate how many upcoming classes you can safely skip without dropping below your threshold.</p>
+            <a href="/maximum-bunk-calculator/" class="card-link">Open Calculator &rarr;</a>
+          </article>
+          <article class="card card-hover">
+            <div class="card-icon" aria-hidden="true">&rarr;</div>
+            <h3>Attendance Needed Calculator</h3>
+            <p>Check classes needed for 75%, 80%, 85%, or any custom percentage goal.</p>
+            <a href="/attendance-needed-calculator/" class="card-link">Open Calculator &rarr;</a>
+          </article>
+          <article class="card card-hover">
+            <div class="card-icon" aria-hidden="true">&#9776;</div>
+            <h3>Class Attendance Calculator</h3>
+            <p>Track multiple subjects or courses side-by-side and compute your combined attendance.</p>
+            <a href="/class-attendance-calculator/" class="card-link">Open Calculator &rarr;</a>
+          </article>
+          <article class="card card-hover">
+            <div class="card-icon" aria-hidden="true">&#128197;</div>
+            <h3>Semester Attendance Calculator</h3>
+            <p>Project your final semester attendance using completed and remaining scheduled classes.</p>
+            <a href="/semester-attendance-calculator/" class="card-link">Open Calculator &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Frequently Asked Questions -->
+    <section class="section section-alt">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+          <p>Clear answers to common questions about calculating and managing academic attendance.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do you calculate attendance percentage?</summary>
+            <div class="faq-body">
+              <p>Divide the number of classes you attended by the total number of classes conducted, then multiply by 100. For example, if you attended 36 out of 45 classes, your attendance is (36 &divide; 45) &times; 100 = 80%.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Is 75% attendance mandatory at all universities?</summary>
+            <div class="faq-body">
+              <p>No. Attendance requirements vary widely across schools, colleges, and universities worldwide. While 75% is a common benchmark in many institutions, others require 70%, 80%, 85%, or evaluate attendance per course syllabus. Always verify your institution's official handbook.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Do cancelled classes or public holidays count in total classes?</summary>
+            <div class="faq-body">
+              <p>Generally, no. Only classes that were actually conducted are included in the denominator. Holidays and cancelled lectures do not penalize your attendance percentage.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Why does recovering attendance take more classes than losing it?</summary>
+            <div class="faq-body">
+              <p>When you attend a class, both the numerator (attended) and denominator (total conducted) increase by 1. When you miss a class, only the denominator increases. As a result, each missed class has a larger downward pull than a single attended class has an upward pull when your target is above 50%.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Latest Blog Posts -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Latest Attendance Guides &amp; Articles</h2>
+          <p>In-depth explanations, worked examples, and practical strategies for students and educators.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-hover">
+            <div class="article-meta">
+              <span class="article-tag">Basics</span>
+              <span>5 min read</span>
+            </div>
+            <h3>How to Calculate Attendance Percentage (With Examples)</h3>
+            <p>A step-by-step guide to the attendance formula, rounding rules, and real classroom examples.</p>
+            <a href="/blog/how-to-calculate-attendance-percentage/" class="card-link">Read Article &rarr;</a>
+          </article>
+          <article class="card card-hover">
+            <div class="article-meta">
+              <span class="article-tag">Requirements</span>
+              <span>6 min read</span>
+            </div>
+            <h3>What Is 75% Attendance and How Do Policies Differ?</h3>
+            <p>Understand how 75%, 80%, and 85% attendance rules work across universities and how to stay eligible.</p>
+            <a href="/blog/what-is-75-percent-attendance/" class="card-link">Read Article &rarr;</a>
+          </article>
+          <article class="card card-hover">
+            <div class="article-meta">
+              <span class="article-tag">Recovery</span>
+              <span>5 min read</span>
+            </div>
+            <h3>How Many Classes Can I Miss Without Dropping Below Target?</h3>
+            <p>Learn the exact math behind permissible absences and how to plan your semester buffer safely.</p>
+            <a href="/blog/how-many-classes-can-i-miss/" class="card-link">Read Article &rarr;</a>
+          </article>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <a href="/blog/" class="btn btn-secondary">View All Blog Articles &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand">
+            <span class="brand-icon" aria-hidden="true">%</span>
+            <span>AttendanceCalc</span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 12px; max-width: 300px;">
+            Free, fast, and accurate attendance calculators and academic planning guides for students, teachers, and administrators worldwide.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Calculators</h2>
+          <ul class="footer-links">
+            <li><a href="/attendance-percentage-calculator/">Attendance Percentage</a></li>
+            <li><a href="/required-attendance-calculator/">Required Attendance</a></li>
+            <li><a href="/attendance-shortage-calculator/">Attendance Shortage</a></li>
+            <li><a href="/maximum-bunk-calculator/">Maximum Bunk</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Planning Tools</h2>
+          <ul class="footer-links">
+            <li><a href="/attendance-needed-calculator/">Attendance Needed</a></li>
+            <li><a href="/class-attendance-calculator/">Class Attendance</a></li>
+            <li><a href="/semester-attendance-calculator/">Semester Attendance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Guides &amp; Blog</h2>
+          <ul class="footer-links">
+            <li><a href="/blog/">All Articles</a></li>
+            <li><a href="/blog/how-to-calculate-attendance-percentage/">Attendance Formula</a></li>
+            <li><a href="/blog/what-is-75-percent-attendance/">75% Attendance Guide</a></li>
+            <li><a href="/blog/how-to-recover-low-attendance/">Recover Low Attendance</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Attendance Percentage Calculator. Built for students and educators.</span>
+        <span>Always verify specific rules with your institution's academic policy.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/validation.js" defer></script>
+  <script src="/assets/js/calculator.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

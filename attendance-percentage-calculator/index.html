@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Percentage Calculator — Instant &amp; Accurate Tool</title>
+  <meta name="description" content="Use our free Attendance Percentage Calculator to compute your attendance rate, total missed classes, status against your target, and classes needed or safe to miss.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://attendancepercentagecalculator.com/attendance-percentage-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://attendancepercentagecalculator.com/attendance-percentage-calculator/">
+  <meta property="og:title" content="Attendance Percentage Calculator — Instant &amp; Accurate Tool">
+  <meta property="og:description" content="Compute your attendance percentage, missed classes, and buffer or recovery classes instantly.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Attendance Percentage Calculator — Instant &amp; Accurate Tool">
+  <meta name="twitter:description" content="Compute your attendance percentage, missed classes, and buffer or recovery classes instantly.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": "https://attendancepercentagecalculator.com/attendance-percentage-calculator/",
+        "name": "Attendance Percentage Calculator",
+        "description": "Calculate attendance percentage, missed classes, and classes required or permissible to miss."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://attendancepercentagecalculator.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Attendance Percentage Calculator", "item": "https://attendancepercentagecalculator.com/attendance-percentage-calculator/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand"><span class="brand-icon" aria-hidden="true">%</span><span>AttendanceCalc</span></a>
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="/" class="nav-link">Home</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">Calculators <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="/attendance-percentage-calculator/" class="nav-dropdown-item" role="menuitem">Attendance Percentage Calculator</a>
+            <a href="/required-attendance-calculator/" class="nav-dropdown-item" role="menuitem">Required Attendance Calculator</a>
+            <a href="/attendance-shortage-calculator/" class="nav-dropdown-item" role="menuitem">Attendance Shortage Calculator</a>
+            <a href="/maximum-bunk-calculator/" class="nav-dropdown-item" role="menuitem">Maximum Bunk Calculator</a>
+            <a href="/attendance-needed-calculator/" class="nav-dropdown-item" role="menuitem">Attendance Needed Calculator</a>
+            <a href="/class-attendance-calculator/" class="nav-dropdown-item" role="menuitem">Class Attendance Calculator</a>
+            <a href="/semester-attendance-calculator/" class="nav-dropdown-item" role="menuitem">Semester Attendance Calculator</a>
+          </div>
+        </div>
+        <a href="/blog/" class="nav-link">Blog &amp; Guides</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark mode"></button>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+      <div class="mobile-nav-group"><a href="/">Home</a><a href="/blog/">Blog &amp; Guides</a></div>
+      <div class="mobile-nav-group">
+        <div class="mobile-nav-title">Calculators</div>
+        <a href="/attendance-percentage-calculator/">Attendance Percentage Calculator</a>
+        <a href="/required-attendance-calculator/">Required Attendance Calculator</a>
+        <a href="/attendance-shortage-calculator/">Attendance Shortage Calculator</a>
+        <a href="/maximum-bunk-calculator/">Maximum Bunk Calculator</a>
+        <a href="/attendance-needed-calculator/">Attendance Needed Calculator</a>
+        <a href="/class-attendance-calculator/">Class Attendance Calculator</a>
+        <a href="/semester-attendance-calculator/">Semester Attendance Calculator</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Attendance Percentage Calculator</li>
+          </ol>
+        </nav>
+        <h1>Attendance Percentage Calculator</h1>
+        <p>Enter your total classes conducted, classes attended, and target percentage to get instant, accurate results with a visual progress indicator.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="calc-card">
+          <div class="calc-grid">
+            <form id="attendance-calc-form" class="calc-form-section" data-calc-mode="standard" novalidate>
+              <div class="input-row-2">
+                <div class="form-group">
+                  <label for="total-classes" class="form-label">Total Classes Conducted</label>
+                  <input type="number" id="total-classes" class="form-input" min="0" step="1" inputmode="numeric" value="50" required>
+                </div>
+                <div class="form-group">
+                  <label for="attended-classes" class="form-label">Total Classes Attended</label>
+                  <input type="number" id="attended-classes" class="form-input" min="0" step="1" inputmode="numeric" value="38" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="target-percentage" class="form-label">Target Attendance Percentage (%)</label>
+                  <span class="form-hint">e.g. 75, 80, 85</span>
+                </div>
+                <input type="number" id="target-percentage" class="form-input" min="1" max="100" step="0.1" inputmode="decimal" value="75">
+                <div class="preset-group" role="group" aria-label="Target presets">
+                  <button type="button" class="preset-btn" data-target="70">70%</button>
+                  <button type="button" class="preset-btn active" data-target="75">75%</button>
+                  <button type="button" class="preset-btn" data-target="80">80%</button>
+                  <button type="button" class="preset-btn" data-target="85">85%</button>
+                </div>
+              </div>
+              <div id="calc-error" class="error-banner" role="alert" aria-live="polite"></div>
+              <div class="calc-actions">
+                <button type="submit" class="btn btn-primary">Calculate</button>
+                <button type="button" id="calc-reset" class="btn btn-secondary">Reset</button>
+              </div>
+            </form>
+
+            <div class="calc-result-panel" aria-live="polite">
+              <div class="result-top">
+                <div>
+                  <div class="result-label">Attendance Percentage</div>
+                  <div id="result-percentage" class="result-value">76.00%</div>
+                </div>
+                <span id="result-status" class="status-pill above">Above Requirement</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div id="result-progress" class="progress-fill above" style="width: 76%;"></div>
+              </div>
+              <div class="result-stats-grid">
+                <div class="stat-box"><div class="stat-box-label">Attended</div><div id="stat-attended" class="stat-box-value">38</div></div>
+                <div class="stat-box"><div class="stat-box-label">Missed</div><div id="stat-missed" class="stat-box-value">12</div></div>
+                <div class="stat-box"><div id="stat-secondary-label" class="stat-box-label">Can Miss</div><div id="stat-secondary-value" class="stat-box-value">0</div></div>
+              </div>
+              <div id="result-insight" class="result-insight above"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container container-narrow">
+        <h2>Understanding Your Attendance Calculation</h2>
+        <p>The calculator divides your attended classes by total classes conducted and multiplies by 100:</p>
+        <div class="formula-box">Attendance Percentage = (Classes Attended &divide; Total Classes Conducted) &times; 100</div>
+        <h3>How Status Is Determined</h3>
+        <ul>
+          <li><strong>Above Requirement:</strong> Your percentage exceeds your target threshold, giving you a buffer of classes you can safely miss.</li>
+          <li><strong>At Requirement:</strong> Your percentage matches your target exactly. Missing the next class will place you below target.</li>
+          <li><strong>Below Requirement:</strong> Your percentage is under your target. The tool calculates the exact number of consecutive classes needed to recover.</li>
+        </ul>
+        <p>Need to track multiple courses at once? Try the <a href="/class-attendance-calculator/">Class Attendance Calculator</a> or project your end-of-term standing with the <a href="/semester-attendance-calculator/">Semester Attendance Calculator</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Attendance Percentage Calculator.</span>
+        <span><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/semester-attendance-calculator/">Semester Calculator</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/validation.js" defer></script>
+  <script src="/assets/js/calculator.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
+

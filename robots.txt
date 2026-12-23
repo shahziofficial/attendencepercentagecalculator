@@ -1,0 +1,7 @@
+# Robots.txt for Attendance Percentage Calculator
+# https://attendancepercentagecalculator.com/
+
+User-agent: *
+Allow: /
+
+Sitemap: https://attendancepercentagecalculator.com/sitemap.xml
