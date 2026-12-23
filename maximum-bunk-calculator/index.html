@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="n2corRv-g0RD38RV5uMsISOjdjYQF37K0ZfsZ6PvRIM">
   <title>Maximum Bunk Calculator — How Many Classes Can I Miss?</title>
   <meta name="description" content="Find out how many classes you can safely skip or miss while staying at or above your 75%, 80%, or 85% attendance requirement.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://attendancepercentagecalculator.com/maximum-bunk-calculator/">
+  <link rel="canonical" href="https://attendencepercentagecalculator.netlify.app/maximum-bunk-calculator/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://attendancepercentagecalculator.com/maximum-bunk-calculator/">
+  <meta property="og:url" content="https://attendencepercentagecalculator.netlify.app/maximum-bunk-calculator/">
   <meta property="og:title" content="Maximum Bunk Calculator — How Many Classes Can I Miss?">
   <meta property="og:description" content="Calculate how many upcoming classes you can miss without dropping below your target attendance.">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -24,15 +25,44 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "url": "https://attendancepercentagecalculator.com/maximum-bunk-calculator/",
+        "url": "https://attendencepercentagecalculator.netlify.app/maximum-bunk-calculator/",
         "name": "Maximum Bunk Calculator",
         "description": "Calculate how many additional classes a student can miss while maintaining a target percentage."
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://attendancepercentagecalculator.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Maximum Bunk Calculator", "item": "https://attendancepercentagecalculator.com/maximum-bunk-calculator/" }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://attendencepercentagecalculator.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Maximum Bunk Calculator", "item": "https://attendencepercentagecalculator.netlify.app/maximum-bunk-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate how many classes you can bunk or miss?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the formula floor((100 × Attended − Target × Total Conducted) / Target). For example, if you attended 35 out of 40 classes with a 75% requirement, you can miss floor((3500 − 3000) / 75) = 6 classes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the bunk calculator always round down?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rounding down ensures your attendance stays strictly at or above your target percentage. Rounding up would push your percentage slightly below the required threshold."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my attendance is already below the target?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If your attendance is below the target, you have 0 safe bunks available and must attend consecutive classes to recover."
+            }
+          }
         ]
       }
     ]
@@ -153,10 +183,61 @@
 
     <section class="section section-alt">
       <div class="container container-narrow">
-        <h2>Permissible Absence Formula</h2>
+        <h2>How the Maximum Bunk Calculator Works</h2>
+        <p><strong>Quick Answer:</strong> When your attendance is above your target <strong>P%</strong>, you can miss <code>&lfloor;(100 &times; Attended &minus; P &times; Total) &divide; P&rfloor;</code> upcoming classes without dropping below P%. For example, with 35 attended out of 40 (87.50%) and a 75% rule, you can safely miss <strong>6 classes</strong>.</p>
+
         <div class="formula-box">Maximum Classes Can Miss = &lfloor;(100 &times; Attended &minus; P &times; Total) &divide; P&rfloor;</div>
-        <p>For example, with <strong>35 attended out of 40</strong> (87.50%) and a <strong>75%</strong> minimum rule, <code>(3500 &minus; 3000) &divide; 75 = 6.67</code>, which rounds down to <strong>6 classes</strong>. Missing 6 classes gives <code>35 / 46 = 76.09%</code>, while missing 7 drops you to <code>35 / 47 = 74.47%</code>.</p>
-        <p>Learn more in our guide: <a href="/blog/how-many-classes-can-i-miss/">How Many Classes Can I Miss?</a></p>
+
+        <h3>Why Safe Absences Always Round Down</h3>
+        <p>Notice the floor brackets (<code>&lfloor; &rfloor;</code>) in the formula. In the example of 35 attended out of 40 classes, <code>(3500 &minus; 3000) &divide; 75 = 6.67</code>. Missing 6 classes gives <code>35 / 46 = 76.09%</code> (safe), whereas missing 7 classes drops you to <code>35 / 47 = 74.47%</code> (below 75%). Always rounding down protects your exam eligibility.</p>
+
+        <h3>Safe Bunk Buffer Examples (75% Target)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Conducted</th><th>Attended</th><th>Current %</th><th>Safe Bunks Left</th><th>% After Missing Max</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>20</td><td>18</td><td>90.00%</td><td><strong>4</strong> classes</td><td>75.00% (18 / 24)</td></tr>
+              <tr><td>40</td><td>35</td><td>87.50%</td><td><strong>6</strong> classes</td><td>76.09% (35 / 46)</td></tr>
+              <tr><td>50</td><td>45</td><td>90.00%</td><td><strong>10</strong> classes</td><td>75.00% (45 / 60)</td></tr>
+              <tr><td>60</td><td>48</td><td>80.00%</td><td><strong>4</strong> classes</td><td>75.00% (48 / 64)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Smart Tips Before Skipping a Class</h3>
+        <ul>
+          <li><strong>Keep an emergency cushion:</strong> Save at least 2–3 bunks for unexpected illness, family travel, or weather disruptions.</li>
+          <li><strong>Check subject-level rules:</strong> Skipping a once-a-week lab hurts that subject's percentage far more than skipping a 4-times-a-week lecture. Verify per-course standing in the <a href="/class-attendance-calculator/">Class Attendance Calculator</a>.</li>
+        </ul>
+
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do you calculate how many classes you can bunk or miss?</summary>
+            <div class="faq-body"><p>Use <code>floor((100 &times; Attended &minus; Target &times; Total) &divide; Target)</code>. For 35 attended out of 40 at a 75% target, you can miss 6 upcoming classes.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why does the bunk calculator always round down?</summary>
+            <div class="faq-body"><p>Rounding down guarantees your percentage stays at or above your target. Rounding up would drop your attendance just below the cutoff.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What if my attendance is already below the target?</summary>
+            <div class="faq-body"><p>You have 0 safe bunks available. Switch to our <a href="/required-attendance-calculator/">Required Attendance Calculator</a> to see how many consecutive classes you must attend to recover.</p></div>
+          </details>
+        </div>
+
+        <h3>Related Attendance Calculators &amp; Guides</h3>
+        <ul>
+          <li><a href="/attendance-percentage-calculator/">Attendance Percentage Calculator</a> — Check your current percentage and status.</li>
+          <li><a href="/required-attendance-calculator/">Required Attendance Calculator</a> — Find classes needed if you fall below target.</li>
+          <li><a href="/attendance-shortage-calculator/">Attendance Shortage Calculator</a> — Measure your exact class deficit.</li>
+          <li><a href="/attendance-needed-calculator/">Attendance Needed Calculator</a> — Compare 75%, 80%, and 85% thresholds.</li>
+          <li><a href="/class-attendance-calculator/">Class Attendance Calculator</a> — Track multiple subjects and labs.</li>
+          <li><a href="/semester-attendance-calculator/">Semester Attendance Calculator</a> — See how many remaining semester classes you can miss.</li>
+          <li><a href="/blog/how-many-classes-can-i-miss/">Read: How Many Classes Can I Miss?</a></li>
+        </ul>
       </div>
     </section>
   </main>

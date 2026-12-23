@@ -333,16 +333,16 @@
       row.className = 'subject-row';
       row.innerHTML =
         '<div class="subject-name-wrap">' +
-          '<label class="sr-only">Subject Name</label>' +
-          '<input type="text" class="form-input sub-name" placeholder="Subject name (e.g. Math)" value="' + (name || '') + '">' +
+        '<label class="sr-only">Subject Name</label>' +
+        '<input type="text" class="form-input sub-name" placeholder="Subject name (e.g. Math)" value="' + (name || '') + '">' +
         '</div>' +
         '<div>' +
-          '<label class="sr-only">Total Classes</label>' +
-          '<input type="number" min="0" step="1" class="form-input sub-conducted" placeholder="Total" value="' + (conducted !== undefined ? conducted : '') + '">' +
+        '<label class="sr-only">Total Classes</label>' +
+        '<input type="number" min="0" step="1" class="form-input sub-conducted" placeholder="Total" value="' + (conducted !== undefined ? conducted : '') + '">' +
         '</div>' +
         '<div>' +
-          '<label class="sr-only">Attended Classes</label>' +
-          '<input type="number" min="0" step="1" class="form-input sub-attended" placeholder="Attended" value="' + (attended !== undefined ? attended : '') + '">' +
+        '<label class="sr-only">Attended Classes</label>' +
+        '<input type="number" min="0" step="1" class="form-input sub-attended" placeholder="Attended" value="' + (attended !== undefined ? attended : '') + '">' +
         '</div>' +
         '<div class="subject-pct" aria-live="polite">0.00%</div>' +
         '<button type="button" class="icon-btn remove-subject-btn" aria-label="Remove subject" title="Remove subject">&times;</button>';
@@ -506,9 +506,22 @@
   }
 
   /* ------------------------------------------------------------------------
+     Ensure Google Site Verification Meta Tag on All Pages
+     ------------------------------------------------------------------------ */
+  function ensureGoogleSiteVerification() {
+    if (!document.querySelector('meta[name="google-site-verification"]')) {
+      var meta = document.createElement('meta');
+      meta.name = 'google-site-verification';
+      meta.content = 'n2corRv-g0RD38RV5uMsISOjdjYQF37K0ZfsZ6PvRIM';
+      document.head.appendChild(meta);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Initialize on DOMContentLoaded
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', function () {
+    ensureGoogleSiteVerification();
     initTheme();
     initNavigation();
     initStandardCalculator();

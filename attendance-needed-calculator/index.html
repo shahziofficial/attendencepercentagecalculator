@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="n2corRv-g0RD38RV5uMsISOjdjYQF37K0ZfsZ6PvRIM">
   <title>Attendance Needed Calculator — Reach 75%, 80%, 85% or Custom</title>
   <meta name="description" content="Calculate the exact attendance needed to reach 75%, 80%, 85%, or any custom attendance percentage goal.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://attendancepercentagecalculator.com/attendance-needed-calculator/">
+  <link rel="canonical" href="https://attendencepercentagecalculator.netlify.app/attendance-needed-calculator/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://attendancepercentagecalculator.com/attendance-needed-calculator/">
+  <meta property="og:url" content="https://attendencepercentagecalculator.netlify.app/attendance-needed-calculator/">
   <meta property="og:title" content="Attendance Needed Calculator — Reach 75%, 80%, 85% or Custom">
   <meta property="og:description" content="Calculate classes needed to hit 75%, 80%, 85%, or your custom attendance target.">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -24,15 +25,36 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "url": "https://attendancepercentagecalculator.com/attendance-needed-calculator/",
+        "url": "https://attendencepercentagecalculator.netlify.app/attendance-needed-calculator/",
         "name": "Attendance Needed Calculator",
         "description": "Calculate attendance needed to reach 75%, 80%, 85%, or a custom percentage."
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://attendancepercentagecalculator.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Attendance Needed Calculator", "item": "https://attendancepercentagecalculator.com/attendance-needed-calculator/" }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://attendencepercentagecalculator.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Attendance Needed Calculator", "item": "https://attendencepercentagecalculator.netlify.app/attendance-needed-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many classes do I need to reach 80% attendance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the formula ceil((80 × Total Conducted − 100 × Attended) / 20). For example, from 35 attended out of 50 (70%), you need (4000 − 3500) / 20 = 25 consecutive classes to reach 80%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is reaching 85% much harder than reaching 75%?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the denominator (100 − Target%) shrinks from 25 for a 75% goal to 15 for an 85% goal, each missed class requires nearly twice as many consecutive attended classes to offset."
+            }
+          }
         ]
       }
     ]
@@ -153,14 +175,56 @@
 
     <section class="section section-alt">
       <div class="container container-narrow">
-        <h2>Comparing 75%, 80%, and 85% Targets</h2>
-        <p>Higher target thresholds require significantly longer attendance streaks to recover from missed classes. For example, if you have <strong>35 attended out of 50</strong> (70%):</p>
+        <h2>Comparing 75%, 80%, 85%, and Custom Attendance Targets</h2>
+        <p><strong>Quick Answer:</strong> To reach any target percentage <strong>P%</strong> from below, attend <code>&lceil;(P &times; Total &minus; 100 &times; Attended) &divide; (100 &minus; P)&rceil;</code> consecutive classes. Moving from 70% (35/50) requires <strong>10 classes</strong> for 75%, <strong>25 classes</strong> for 80%, and <strong>50 classes</strong> for 85%.</p>
+
+        <div class="formula-box">Classes Needed = &lceil;(Target % &times; Total &minus; 100 &times; Attended) &divide; (100 &minus; Target %)&rceil;</div>
+
+        <h3>Why Higher Targets Scale Non-Linearly</h3>
+        <p>The denominator <code>(100 &minus; Target %)</code> controls how quickly your percentage climbs:</p>
         <ul>
-          <li>To reach <strong>75%</strong>: you need <strong>10</strong> consecutive classes (45/60 = 75%).</li>
-          <li>To reach <strong>80%</strong>: you need <strong>25</strong> consecutive classes (60/75 = 80%).</li>
-          <li>To reach <strong>85%</strong>: you need <strong>50</strong> consecutive classes (85/100 = 85%).</li>
+          <li>At a <strong>75% target</strong>, every 4 classes attended adds 1 full missed-class equivalent of recovery (denominator = 25).</li>
+          <li>At an <strong>80% target</strong>, you need 4 consecutive classes just to offset 1 past absence (denominator = 20).</li>
+          <li>At an <strong>85% target</strong>, you need nearly 6 consecutive classes to offset 1 past absence (denominator = 15).</li>
         </ul>
-        <p>Explore more: <a href="/blog/what-is-75-percent-attendance/">What Is 75% Attendance?</a> &middot; <a href="/semester-attendance-calculator/">Semester Attendance Calculator</a></p>
+
+        <h3>Side-by-Side Comparison (Starting from 35 / 50 = 70%)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Target Goal</th><th>Consecutive Classes Needed</th><th>Total Classes After Streak</th><th>Final %</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>75%</strong></td><td>10 classes</td><td>45 / 60</td><td>75.00%</td></tr>
+              <tr><td><strong>80%</strong></td><td>25 classes</td><td>60 / 75</td><td>80.00%</td></tr>
+              <tr><td><strong>85%</strong></td><td>50 classes</td><td>85 / 100</td><td>85.00%</td></tr>
+              <tr><td><strong>90%</strong></td><td>100 classes</td><td>135 / 150</td><td>90.00%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How many classes do I need to reach 80% attendance?</summary>
+            <div class="faq-body"><p>Use <code>ceil((80 &times; Total &minus; 100 &times; Attended) &divide; 20)</code>. From 35/50 (70%), you need 25 consecutive classes to reach 60/75 = 80%.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why is reaching 85% much harder than reaching 75%?</summary>
+            <div class="faq-body"><p>Because <code>100 &minus; 85 = 15</code> versus <code>100 &minus; 75 = 25</code>, each past absence requires significantly more consecutive attended classes to dilute.</p></div>
+          </details>
+        </div>
+
+        <h3>Related Attendance Calculators &amp; Guides</h3>
+        <ul>
+          <li><a href="/attendance-percentage-calculator/">Attendance Percentage Calculator</a> — Check your current percentage and status.</li>
+          <li><a href="/required-attendance-calculator/">Required Attendance Calculator</a> — Calculate consecutive classes needed for recovery.</li>
+          <li><a href="/attendance-shortage-calculator/">Attendance Shortage Calculator</a> — Check your current class and percentage deficit.</li>
+          <li><a href="/maximum-bunk-calculator/">Maximum Bunk Calculator</a> — See how many classes you can miss once above target.</li>
+          <li><a href="/class-attendance-calculator/">Class Attendance Calculator</a> — Monitor multiple courses individually.</li>
+          <li><a href="/semester-attendance-calculator/">Semester Attendance Calculator</a> — Check if your target fits in the remaining semester.</li>
+          <li><a href="/blog/what-is-75-percent-attendance/">Read: What Is 75% Attendance? Global Policies Explained</a></li>
+        </ul>
       </div>
     </section>
   </main>

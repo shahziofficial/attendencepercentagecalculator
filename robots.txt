@@ -1,7 +1,7 @@
 # Robots.txt for Attendance Percentage Calculator
-# https://attendancepercentagecalculator.com/
+# https://attendencepercentagecalculator.netlify.app/
 
 User-agent: *
 Allow: /
 
-Sitemap: https://attendancepercentagecalculator.com/sitemap.xml
+Sitemap: https://attendencepercentagecalculator.netlify.app/sitemap.xml

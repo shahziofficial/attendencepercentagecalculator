@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="n2corRv-g0RD38RV5uMsISOjdjYQF37K0ZfsZ6PvRIM">
   <title>Class Attendance Calculator — Multi-Subject &amp; Course Tracker</title>
   <meta name="description" content="Calculate your attendance percentage across multiple subjects or courses at once. Add or remove subjects and see both per-subject and combined attendance.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://attendancepercentagecalculator.com/class-attendance-calculator/">
+  <link rel="canonical" href="https://attendencepercentagecalculator.netlify.app/class-attendance-calculator/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://attendancepercentagecalculator.com/class-attendance-calculator/">
+  <meta property="og:url" content="https://attendencepercentagecalculator.netlify.app/class-attendance-calculator/">
   <meta property="og:title" content="Class Attendance Calculator — Multi-Subject &amp; Course Tracker">
   <meta property="og:description" content="Track attendance across multiple subjects and calculate your combined percentage.">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -24,15 +25,44 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "url": "https://attendancepercentagecalculator.com/class-attendance-calculator/",
+        "url": "https://attendencepercentagecalculator.netlify.app/class-attendance-calculator/",
         "name": "Class Attendance Calculator",
         "description": "Calculate attendance across multiple subjects or courses."
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://attendancepercentagecalculator.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Class Attendance Calculator", "item": "https://attendancepercentagecalculator.com/class-attendance-calculator/" }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://attendencepercentagecalculator.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Class Attendance Calculator", "item": "https://attendencepercentagecalculator.netlify.app/class-attendance-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate overall attendance across multiple subjects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sum the total classes attended across all subjects, divide by the sum of all classes conducted across all subjects, and multiply by 100. Do not simply average individual subject percentages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why shouldn't I average subject percentages directly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Different courses have different numbers of conducted classes. Averaging percentages gives equal weight to a 10-class lab and a 50-class lecture, which produces an inaccurate aggregate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do colleges check attendance subject-wise or overall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the institution. Many universities require meeting the minimum threshold in every individual subject as well as overall, while others evaluate only the combined aggregate."
+            }
+          }
         ]
       }
     ]
@@ -147,9 +177,55 @@
 
     <section class="section section-alt">
       <div class="container container-narrow">
-        <h2>Why Subject-Wise Tracking Matters</h2>
-        <p>Many universities check attendance <strong>per subject</strong> rather than only by overall average. A 90% score in one seminar will not always offset a 60% score in a lab course. Use this tool to monitor every course individually while keeping an eye on your overall aggregate.</p>
-        <p>Related guide: <a href="/blog/subject-wise-attendance-calculation/">Subject-Wise Attendance Calculation Guide</a>.</p>
+        <h2>How to Calculate Multi-Subject Class Attendance</h2>
+        <p><strong>Quick Answer:</strong> To calculate your true combined attendance across multiple subjects, sum all attended classes across every course and divide by the sum of all conducted classes, then multiply by 100. Never take a simple average of subject percentages.</p>
+
+        <div class="formula-box">Combined Attendance % = (&Sigma; Classes Attended &divide; &Sigma; Classes Conducted) &times; 100</div>
+
+        <h3>Why Weighted Totals Matter More Than Simple Averages</h3>
+        <p>Suppose you attended <strong>28 out of 30</strong> lectures in Mathematics (93.33%) and <strong>6 out of 10</strong> sessions in Chemistry Lab (60.00%). A naive average of percentages gives <code>(93.33 + 60) / 2 = 76.67%</code>. However, your true combined attendance is <code>(28 + 6) / (30 + 10) = 34 / 40 = 85.00%</code>. Weighted sums reflect every single class accurately.</p>
+
+        <h3>Sample Multi-Course Breakdown</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Subject / Course</th><th>Conducted</th><th>Attended</th><th>Subject %</th><th>Status (75% Rule)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mathematics</td><td>30</td><td>25</td><td>83.33%</td><td>Above (+3 buffer)</td></tr>
+              <tr><td>Computer Science</td><td>28</td><td>24</td><td>85.71%</td><td>Above (+4 buffer)</td></tr>
+              <tr><td>Physics Lab</td><td>24</td><td>17</td><td>70.83%</td><td>Below (need 4 straight)</td></tr>
+              <tr><td><strong>Combined Total</strong></td><td><strong>82</strong></td><td><strong>66</strong></td><td><strong>80.49%</strong></td><td><strong>Above overall</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do you calculate overall attendance across multiple subjects?</summary>
+            <div class="faq-body"><p>Add all attended classes together, divide by the total conducted classes across all subjects, and multiply by 100.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why shouldn't I average subject percentages directly?</summary>
+            <div class="faq-body"><p>Courses meet different numbers of times per week. Averaging percentages treats a 10-class lab the same as a 40-class lecture, distorting your real aggregate.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do colleges check attendance subject-wise or overall?</summary>
+            <div class="faq-body"><p>Policies vary: many universities enforce subject-wise minimums (especially for labs), while others check only your combined aggregate. Tracking both protects you either way.</p></div>
+          </details>
+        </div>
+
+        <h3>Related Attendance Calculators &amp; Guides</h3>
+        <ul>
+          <li><a href="/attendance-percentage-calculator/">Attendance Percentage Calculator</a> — Single-subject percentage and status check.</li>
+          <li><a href="/required-attendance-calculator/">Required Attendance Calculator</a> — Find consecutive classes needed for a lagging subject.</li>
+          <li><a href="/attendance-shortage-calculator/">Attendance Shortage Calculator</a> — Measure a subject's exact class deficit.</li>
+          <li><a href="/maximum-bunk-calculator/">Maximum Bunk Calculator</a> — Check safe absences for subjects above target.</li>
+          <li><a href="/attendance-needed-calculator/">Attendance Needed Calculator</a> — Compare 75%, 80%, and 85% thresholds.</li>
+          <li><a href="/semester-attendance-calculator/">Semester Attendance Calculator</a> — Project end-of-term attendance.</li>
+          <li><a href="/blog/subject-wise-attendance-calculation/">Read: Subject-Wise Attendance Calculation Guide</a></li>
+        </ul>
       </div>
     </section>
   </main>

@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="n2corRv-g0RD38RV5uMsISOjdjYQF37K0ZfsZ6PvRIM">
   <title>Required Attendance Calculator — Classes Needed to Reach Target</title>
   <meta name="description" content="Find out exactly how many consecutive classes you must attend without missing any to reach 75%, 80%, 85%, or any custom attendance percentage.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://attendancepercentagecalculator.com/required-attendance-calculator/">
+  <link rel="canonical" href="https://attendencepercentagecalculator.netlify.app/required-attendance-calculator/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://attendancepercentagecalculator.com/required-attendance-calculator/">
+  <meta property="og:url" content="https://attendencepercentagecalculator.netlify.app/required-attendance-calculator/">
   <meta property="og:title" content="Required Attendance Calculator — Classes Needed to Reach Target">
   <meta property="og:description" content="Calculate how many consecutive classes you need to attend to reach your minimum attendance target.">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -24,15 +25,44 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "url": "https://attendancepercentagecalculator.com/required-attendance-calculator/",
+        "url": "https://attendencepercentagecalculator.netlify.app/required-attendance-calculator/",
         "name": "Required Attendance Calculator",
         "description": "Calculate consecutive classes needed to reach a target attendance percentage."
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://attendancepercentagecalculator.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Required Attendance Calculator", "item": "https://attendancepercentagecalculator.com/required-attendance-calculator/" }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://attendencepercentagecalculator.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Required Attendance Calculator", "item": "https://attendencepercentagecalculator.netlify.app/required-attendance-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate consecutive classes needed to reach 75%?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the formula ceil((75 × Total Conducted − 100 × Classes Attended) / 25). For example, if you attended 25 out of 40 classes, you need ceil((3000 − 2500) / 25) = 20 consecutive classes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does recovering attendance take more classes than losing it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you attend a class, both your attended count and total classes increase by 1, so each class only adds a fraction toward 100%. When you miss a class, only the denominator increases, pulling your percentage down faster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I ever reach 100% attendance after missing a class?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Once at least one class has been missed, your attended count will always be strictly less than total conducted classes, making 100% mathematically impossible."
+            }
+          }
         ]
       }
     ]
@@ -153,13 +183,58 @@
 
     <section class="section section-alt">
       <div class="container container-narrow">
-        <h2>Formula for Required Consecutive Classes</h2>
-        <p>When your current attendance is below your target percentage <strong>P</strong> (less than 100%), each future class you attend adds 1 to both your attended count and total conducted count:</p>
+        <h2>How to Calculate Required Consecutive Classes</h2>
+        <p><strong>Quick Answer:</strong> To reach a target attendance percentage <strong>P%</strong> (under 100%) from below, you must attend <code>&lceil;(P &times; Total &minus; 100 &times; Attended) &divide; (100 &minus; P)&rceil;</code> consecutive classes without missing any.</p>
+
         <div class="formula-box">Classes Needed = &lceil;(P &times; Total &minus; 100 &times; Attended) &divide; (100 &minus; P)&rceil;</div>
-        <h3>Worked Example</h3>
-        <p>If you attended <strong>25 out of 40</strong> classes (62.50%) and need <strong>75%</strong>:</p>
-        <p><code>(75 &times; 40 &minus; 100 &times; 25) &divide; (100 &minus; 75) = (3000 &minus; 2500) &divide; 25 = 20</code> consecutive classes. After attending 20 straight classes, your record becomes <code>45 / 60 = 75.00%</code>.</p>
-        <p>Related tools: <a href="/attendance-shortage-calculator/">Attendance Shortage Calculator</a> &middot; <a href="/maximum-bunk-calculator/">Maximum Bunk Calculator</a>.</p>
+
+        <h3>Why Both Numerator and Denominator Change</h3>
+        <p>A common mistake students make is assuming that if they are short by 5 classes right now, attending 5 future classes will fix their percentage. In reality, attending 5 future classes increases <em>both</em> your attended count and total conducted classes by 5. That is why recovery requires a longer consecutive streak—especially for 80% or 85% targets.</p>
+
+        <h3>Worked Recovery Examples</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Current Record</th><th>Current %</th><th>Target %</th><th>Consecutive Classes Needed</th><th>Final Record</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>7 / 10</td><td>70.00%</td><td>75%</td><td><strong>2</strong> classes</td><td>9 / 12 (75.00%)</td></tr>
+              <tr><td>25 / 40</td><td>62.50%</td><td>75%</td><td><strong>20</strong> classes</td><td>45 / 60 (75.00%)</td></tr>
+              <tr><td>30 / 50</td><td>60.00%</td><td>75%</td><td><strong>30</strong> classes</td><td>60 / 80 (75.00%)</td></tr>
+              <tr><td>35 / 50</td><td>70.00%</td><td>80%</td><td><strong>25</strong> classes</td><td>60 / 75 (80.00%)</td></tr>
+              <tr><td>40 / 60</td><td>66.67%</td><td>85%</td><td><strong>74</strong> classes</td><td>114 / 134 (85.07%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>What If There Are Not Enough Classes Left in the Term?</h3>
+        <p>If your required streak exceeds the remaining classes in your semester, check feasibility with our <a href="/semester-attendance-calculator/">Semester Attendance Calculator</a> and review our <a href="/blog/how-to-recover-low-attendance/">Low Attendance Recovery Guide</a> for steps on medical documentation or advisor condonation.</p>
+
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do you calculate consecutive classes needed to reach 75%?</summary>
+            <div class="faq-body"><p>Use <code>ceil((75 &times; Total &minus; 100 &times; Attended) &divide; 25)</code>. For 25 attended out of 40, that equals <code>(3000 &minus; 2500) &divide; 25 = 20</code> consecutive classes.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Why does recovering attendance take more classes than losing it?</summary>
+            <div class="faq-body"><p>Attending a class adds 1 to both attended and total classes, whereas missing a class only adds 1 to total classes. Above a 50% target, every absence requires multiple attended classes to offset.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I ever reach 100% attendance after missing a class?</summary>
+            <div class="faq-body"><p>No. Once any class is missed, attended classes will always remain below total conducted classes, so 100% is mathematically unreachable.</p></div>
+          </details>
+        </div>
+
+        <h3>Related Attendance Calculators</h3>
+        <ul>
+          <li><a href="/attendance-percentage-calculator/">Attendance Percentage Calculator</a> — Check your current percentage and status.</li>
+          <li><a href="/attendance-shortage-calculator/">Attendance Shortage Calculator</a> — See your exact class and percentage deficit.</li>
+          <li><a href="/attendance-needed-calculator/">Attendance Needed Calculator</a> — Compare 75%, 80%, and 85% goals.</li>
+          <li><a href="/maximum-bunk-calculator/">Maximum Bunk Calculator</a> — Calculate how many classes you can miss once above target.</li>
+          <li><a href="/class-attendance-calculator/">Class Attendance Calculator</a> — Track multiple subjects at once.</li>
+          <li><a href="/semester-attendance-calculator/">Semester Attendance Calculator</a> — Check if your recovery target fits in remaining classes.</li>
+        </ul>
       </div>
     </section>
   </main>
