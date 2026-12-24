@@ -6,6 +6,18 @@
 
 # Legacy URL 301 redirects (preserve SEO equity if old URLs are crawled)
 [[redirects]]
+  from = "/attendance-percentage-calculator/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/attendance-percentage-calculator"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/75-percent-attendance-rule.html"
   to = "/blog/what-is-75-percent-attendance/"
   status = 301
